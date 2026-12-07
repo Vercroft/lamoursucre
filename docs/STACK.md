@@ -86,7 +86,7 @@ TypeScript: `strict`, `moduleResolution: "bundler"`, `jsx: "react-jsx"`, `@/*` �
 
 `npm ci` → `npx biome ci .` → `npm run build`
 
-Dependabot proposes weekly updates (7-day cooldown, grouped). No Renovate, no multi-Node matrix.
+Dependabot proposes one monthly pull request of updates (7-day cooldown, every ecosystem grouped). No Renovate, no multi-Node matrix.
 
 ## Python
 

@@ -1,13 +1,23 @@
-# Weekly, grouped, with a 7-day cooldown. Security updates skip the cooldown.
 version: 2
+
+multi-ecosystem-groups:
+  # Every ecosystem below joins this group: its version updates, majors included, come in one pull request a month,
+  # with a 7-day cooldown. An ignore rule holds a new major for a planned upgrade. Security updates are not grouped:
+  # each opens at once, outside this schedule, and skips the cooldown.
+  monthly:
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+
 updates:
   - package-ecosystem: npm
     directory: "/"
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: monthly
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
     ignore:
       # TypeScript 7 has no compiler API yet and the build tooling needs it. Revisit at 7.1.
       - dependency-name: "typescript"
@@ -15,28 +25,17 @@ updates:
       # The types follow the Node LTS in .nvmrc (24).
       - dependency-name: "@types/node"
         versions: [">=25"]
-    groups:
-      npm-root:
-        patterns: ["*"]
-        update-types: [minor, patch]
+
   - package-ecosystem: npm
     directory: "/deploy"
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: monthly
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
-    groups:
-      npm-deploy:
-        patterns: ["*"]
-        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: "/"
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: monthly
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
-    groups:
-      github-actions:
-        patterns: ["*"]
