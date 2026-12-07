@@ -24,7 +24,6 @@ CI → npm ci · biome ci · next build
 | Rendering                          | Static `/en` · `/fr`                                                    |
 | Backend / DB / auth / CMS / Python | None                                                                    |
 
-
 ## Node.js
 
 |          |                                                                      |
